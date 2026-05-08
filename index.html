@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jai Verma | Portfolio</title>
+  <style>
+    :root {
+      --ink: #10111a;
+      --muted: #606173;
+      --paper: #fffdf8;
+      --line: rgba(16, 17, 26, 0.12);
+      --pink: #ff4f9a;
+      --yellow: #ffd84d;
+      --cyan: #22d8ff;
+      --green: #5cff9c;
+      --violet: #7865ff;
+      --shadow: 0 24px 70px rgba(16, 17, 26, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff9ea;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 79, 154, 0.42), transparent 24%),
+        radial-gradient(circle at 78% 12%, rgba(34, 216, 255, 0.42), transparent 22%),
+        radial-gradient(circle at 68% 82%, rgba(92, 255, 156, 0.34), transparent 26%),
+        radial-gradient(circle at 18% 78%, rgba(255, 216, 77, 0.48), transparent 25%);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      z-index: -1;
+      opacity: 0.4;
+      background-image:
+        linear-gradient(115deg, rgba(16, 17, 26, 0.08) 1px, transparent 1px),
+        linear-gradient(25deg, rgba(16, 17, 26, 0.08) 1px, transparent 1px);
+      background-size: 84px 84px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      animation: gridMove 16s linear infinite;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 14px auto 0;
+      padding: 12px 14px 12px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.76);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(16, 17, 26, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 150px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #30313e;
+      font-size: 0.94rem;
+      font-weight: 750;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(16, 17, 26, 0.07);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--green);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .button.secondary {
+      background: #ffffff;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 42px;
+      min-height: calc(100vh - 92px);
+      padding: 76px 0 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+      color: #3d3e4b;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 0 rgba(255, 79, 154, 0.65);
+      animation: pulse 1.8s infinite;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 770px;
+      font-size: clamp(3.4rem, 9vw, 8.5rem);
+      line-height: 0.86;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span {
+      display: block;
+      width: fit-content;
+      padding: 0 12px 6px;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--pink);
+      transform: rotate(-1deg);
+    }
+
+    .hero h1 strong {
+      display: block;
+      color: var(--ink);
+      text-shadow: 5px 5px 0 var(--cyan), 10px 10px 0 var(--yellow);
+    }
+
+    .intro {
+      max-width: 680px;
+      margin: 26px 0 0;
+      color: #2c2d38;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.72;
+      font-weight: 650;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .showcase {
+      position: relative;
+      min-height: 540px;
+    }
+
+    .phone-frame {
+      position: absolute;
+      top: 28px;
+      right: 42px;
+      width: min(320px, 70vw);
+      min-height: 500px;
+      padding: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 30px;
+      background: #11121b;
+      box-shadow: 14px 16px 0 var(--ink), var(--shadow);
+      transform: rotate(4deg);
+    }
+
+    .phone-screen {
+      position: relative;
+      min-height: 462px;
+      overflow: hidden;
+      border-radius: 20px;
+      background:
+        linear-gradient(150deg, #ff4f9a, #ffd84d 34%, #22d8ff 68%, #5cff9c);
+    }
+
+    .reel {
+      position: absolute;
+      inset: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: end;
+    }
+
+    .clip {
+      min-height: 80px;
+      border: 2px solid rgba(16, 17, 26, 0.88);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: 6px 6px 0 rgba(16, 17, 26, 0.9);
+      animation: floatCard 5s ease-in-out infinite;
+    }
+
+    .clip:nth-child(2) {
+      width: 82%;
+      margin-left: auto;
+      animation-delay: -1.5s;
+      background: rgba(17, 18, 27, 0.88);
+    }
+
+    .clip:nth-child(3) {
+      width: 72%;
+      animation-delay: -2.8s;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 155px;
+      height: 155px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 9px 9px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      text-align: center;
+      text-transform: uppercase;
+      animation: bob 6s ease-in-out infinite;
+    }
+
+    .orbit.left {
+      left: 4px;
+      top: 78px;
+      background: var(--cyan);
+      transform: rotate(-10deg);
+    }
+
+    .orbit.bottom {
+      left: 68px;
+      bottom: 38px;
+      background: var(--green);
+      transform: rotate(8deg);
+      animation-delay: -2s;
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .section-title p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-weight: 650;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service,
+    .project-card,
+    .contact-panel,
+    .modal-box {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, 0.9);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+
+    .service {
+      min-height: 250px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service:nth-child(1) {
+      background: #fff6ba;
+    }
+
+    .service:nth-child(2) {
+      background: #d8f8ff;
+    }
+
+    .service:nth-child(3) {
+      background: #ffe0ee;
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 1.7rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .service p,
+    .project-card p {
+      margin: 0;
+      color: #424352;
+      line-height: 1.65;
+      font-weight: 620;
+    }
+
+    .projects-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .projects-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin: 0 0 24px;
+      padding: 16px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.24)),
+        linear-gradient(120deg, rgba(255, 79, 154, 0.34), rgba(34, 216, 255, 0.36), rgba(92, 255, 156, 0.32));
+      box-shadow: 7px 7px 0 var(--ink);
+      overflow: hidden;
+    }
+
+    .showcase-tile {
+      min-height: 190px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .showcase-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent),
+        var(--tile-bg);
+      animation: tileMotion 8s ease-in-out infinite alternate;
+    }
+
+    .showcase-tile::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 8px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fffdf8;
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 0.9rem;
+      font-weight: 950;
+    }
+
+    .showcase-tile.website {
+      --tile-bg:
+        radial-gradient(circle at 75% 24%, #ffd84d 0 12%, transparent 13%),
+        linear-gradient(90deg, #10111a 0 8%, transparent 8%),
+        repeating-linear-gradient(0deg, #fffdf8 0 24px, #d8f8ff 24px 48px);
+    }
+
+    .showcase-tile.video {
+      --tile-bg:
+        linear-gradient(90deg, rgba(16, 17, 26, 0.92) 0 18%, transparent 18% 82%, rgba(16, 17, 26, 0.92) 82%),
+        repeating-linear-gradient(90deg, #ff4f9a 0 42px, #ffd84d 42px 84px, #22d8ff 84px 126px);
+      animation-delay: -2s;
+    }
+
+    .showcase-tile.marketing {
+      --tile-bg:
+        radial-gradient(circle at 28% 36%, #5cff9c 0 18%, transparent 19%),
+        radial-gradient(circle at 70% 60%, #ff4f9a 0 16%, transparent 17%),
+        linear-gradient(135deg, #fff6ba, #d8f8ff);
+      animation-delay: -4s;
+    }
+
+    .project-card {
+      position: relative;
+      display: block;
+      min-height: 245px;
+      overflow: hidden;
+      padding: 22px;
+      color: inherit;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .project-thumb {
+      display: block;
+      width: calc(100% + 44px);
+      height: 138px;
+      margin: -22px -22px 20px;
+      object-fit: cover;
+      border-bottom: 2px solid var(--ink);
+      background: var(--card-color, var(--cyan));
+    }
+
+    .project-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      color: #151623;
+      font-size: 0.92rem;
+      font-weight: 950;
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      color: #3f4050;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .project-card h3 {
+      margin-top: 0;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      padding: 28px;
+      background: rgba(17, 18, 27, 0.95);
+      color: #ffffff;
+      box-shadow: 9px 9px 0 var(--pink);
+    }
+
+    .contact-panel h2 {
+      color: #ffffff;
+    }
+
+    .contact-panel p {
+      color: rgba(255, 255, 255, 0.76);
+      font-weight: 640;
+      line-height: 1.7;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      align-content: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 66px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    .contact-item span {
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 650;
+    }
+
+    footer {
+      padding: 30px 0 42px;
+      color: var(--muted);
+      font-weight: 750;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(16, 17, 26, 0.52);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.active {
+      display: grid;
+    }
+
+    .modal-box {
+      width: min(560px, 100%);
+      padding: 24px;
+      background: var(--paper);
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .close {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #31323f;
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 650;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      box-shadow: 0 0 0 4px rgba(34, 216, 255, 0.25);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 26px;
+      border: 2px dashed rgba(16, 17, 26, 0.35);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--muted);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1);
+      }
+      to {
+        transform: translate3d(2%, 2%, 0) rotate(8deg) scale(1.08);
+      }
+    }
+
+    @keyframes gridMove {
+      to {
+        transform: translate3d(84px, 84px, 0);
+      }
+    }
+
+    @keyframes pulse {
+      70% {
+        box-shadow: 0 0 0 12px rgba(255, 79, 154, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 79, 154, 0);
+      }
+    }
+
+    @keyframes floatCard {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(2deg);
+      }
+    }
+
+    @keyframes bob {
+      0%,
+      100% {
+        translate: 0 0;
+      }
+      50% {
+        translate: 0 -20px;
+      }
+    }
+
+    @keyframes tileMotion {
+      from {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      to {
+        transform: scale(1.08) translate3d(12px, -10px, 0);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .nav {
+        position: static;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 56px;
+      }
+
+      .showcase {
+        min-height: 475px;
+      }
+
+      .phone-frame {
+        right: 26px;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .projects-showcase,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title,
+      .projects-header {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .nav {
+        padding: 10px;
+      }
+
+      .brand {
+        min-width: auto;
+      }
+
+      .nav .button {
+        min-height: 42px;
+        padding: 0 12px;
+        font-size: 0.9rem;
+      }
+
+      .hero h1 span {
+        padding: 0 8px 4px;
+        box-shadow: 5px 5px 0 var(--pink);
+      }
+
+      .hero h1 strong {
+        text-shadow: 3px 3px 0 var(--cyan), 6px 6px 0 var(--yellow);
+      }
+
+      .hero-actions,
+      .projects-header {
+        gap: 12px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .showcase {
+        min-height: 380px;
+      }
+
+      .phone-frame {
+        top: 26px;
+        right: 0;
+        width: 245px;
+        min-height: 370px;
+        padding: 12px;
+        border-radius: 24px;
+        box-shadow: 8px 10px 0 var(--ink), var(--shadow);
+      }
+
+      .phone-screen {
+        min-height: 344px;
+      }
+
+      .orbit {
+        width: 118px;
+        height: 118px;
+        font-size: 0.84rem;
+      }
+
+      .orbit.left {
+        top: 58px;
+      }
+
+      .orbit.bottom {
+        left: 28px;
+        bottom: 24px;
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .contact-panel,
+      .modal-box {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="page nav">
+    <a class="brand" href="#top" aria-label="Jai Verma home">
+      <span class="mark">JV</span>
+      <span>Jai Verma</span>
+    </a>
+    <div class="nav-links" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="button" href="tel:+916306636360">Call Now</a>
+  </nav>
+
+  <main id="top" class="page">
+    <section class="hero" aria-label="Intro">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> Websites, video edits and digital marketing</div>
+        <h1>
+          <span>Jai</span>
+          <strong>Verma</strong>
+        </h1>
+        <p class="intro">
+          I create sharp websites, scroll-stopping video edits, and digital marketing creatives that help brands look premium, move fast, and convert better.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">View Projects</a>
+          <a class="button secondary" href="https://www.instagram.com/jai.ftx" target="_blank" rel="noopener">Instagram @jai.ftx</a>
+        </div>
+      </div>
+
+      <div class="showcase" aria-hidden="true">
+        <div class="orbit left">Websites</div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="reel">
+              <div class="clip"></div>
+              <div class="clip"></div>
+              <div class="clip"></div>
+            </div>
+          </div>
+        </div>
+        <div class="orbit bottom">Video Edits</div>
+      </div>
+    </section>
+
+    <section id="services" aria-label="Services">
+      <div class="section-title">
+        <h2>What I Do</h2>
+        <p>Clean visuals, confident messaging, and client-ready execution for businesses, creators, and campaigns.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service">
+          <div class="icon">W</div>
+          <div>
+            <h3>Website Design</h3>
+            <p>Modern landing pages, portfolios, business websites, and responsive layouts that feel premium on every screen.</p>
+          </div>
+        </article>
+
+        <article class="service">
+          <div class="icon">V</div>
+          <div>
+            <h3>Video Editing</h3>
+            <p>Reels, promotional edits, motion graphics, social media cuts, and polished visual storytelling for brands.</p>
+          </div>
+        </article>
+
+        <article class="service">
+          <div class="icon">M</div>
+          <div>
+            <h3>Digital Marketing</h3>
+            <p>Campaign creatives, Instagram growth content, ad visuals, and brand presentation that helps clients take action.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" aria-label="Projects">
+      <div class="projects-header">
+        <div class="section-title" style="margin:0">
+          <h2>Projects</h2>
+        </div>
+        <button class="button" type="button" id="openProjectModal">+ Add Project</button>
+      </div>
+
+      <div class="projects-showcase" aria-label="Creative portfolio preview">
+        <div class="showcase-tile website" data-label="Website Builds"></div>
+        <div class="showcase-tile video" data-label="Video Edits"></div>
+        <div class="showcase-tile marketing" data-label="Marketing Creatives"></div>
+      </div>
+
+      <div class="projects-grid" id="projectGrid"></div>
+    </section>
+
+    <section id="contact" aria-label="Contact">
+      <div class="contact-panel">
+        <div>
+          <h2>Let's Build Something Bright</h2>
+          <p>
+            Send this portfolio link to clients, brands, or collaborators. For website work, video edits, and digital marketing creatives, Jai Verma is available for new projects.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="tel:+916306636360">Call 6306636360</a>
+            <a class="button secondary" href="https://www.instagram.com/jai.ftx" target="_blank" rel="noopener">DM on Instagram</a>
+          </div>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="icon">P</div>
+            <div>
+              <strong>Phone</strong>
+              <span>6306636360</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">I</div>
+            <div>
+              <strong>Instagram</strong>
+              <span>@jai.ftx</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="icon">S</div>
+            <div>
+              <strong>Services</strong>
+              <span>Websites, video edits, digital marketing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    Jai Verma Portfolio - crafted for client presentations and project links.
+  </footer>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="projectModalTitle">Add Project</h3>
+        <button class="close" type="button" id="closeProjectModal" aria-label="Close project form">×</button>
+      </div>
+      <form id="projectForm">
+        <label>
+          Project name
+          <input id="projectName" name="name" type="text" placeholder="Example: Brand Website Design" required />
+        </label>
+        <label>
+          Category
+          <select id="projectCategory" name="category">
+            <option>Website</option>
+            <option>Video Edit</option>
+            <option>Digital Marketing</option>
+            <option>Motion Graphics</option>
+            <option>Brand Creative</option>
+          </select>
+        </label>
+        <label>
+          Project link
+          <input id="projectLink" name="link" type="text" placeholder="Paste link, like yoursite.com/project" required />
+        </label>
+        <label>
+          Thumbnail image link
+          <input id="projectImage" name="image" type="text" placeholder="Optional: paste image URL" />
+        </label>
+        <label>
+          Short description
+          <textarea id="projectDescription" name="description" placeholder="What did you create and what result did it bring?" required></textarea>
+        </label>
+        <button class="button" type="submit">Save Project</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const projectGrid = document.querySelector("#projectGrid");
+    const modal = document.querySelector("#projectModal");
+    const openModal = document.querySelector("#openProjectModal");
+    const closeModal = document.querySelector("#closeProjectModal");
+    const form = document.querySelector("#projectForm");
+    const colors = ["#22d8ff", "#ffd84d", "#ff4f9a", "#5cff9c", "#7865ff"];
+
+    const starterProjects = [
+      {
+        name: "Premium Business Website",
+        category: "Website",
+        link: "https://www.instagram.com/jai.ftx",
+        description: "A clean, responsive website concept made for service brands that need a sharp online presence."
+      },
+      {
+        name: "Instagram Reel Edit Pack",
+        category: "Video Edit",
+        link: "https://www.instagram.com/jai.ftx",
+        description: "Fast-paced edits with motion text, transitions, color grading, and scroll-stopping rhythm."
+      },
+      {
+        name: "Digital Campaign Creatives",
+        category: "Digital Marketing",
+        link: "https://www.instagram.com/jai.ftx",
+        description: "Bright social media creatives and ad visuals designed to make offers clear and memorable."
+      }
+    ];
+
+    const escapeText = (text) => {
+      const div = document.createElement("div");
+      div.textContent = text || "";
+      return div.innerHTML;
+    };
+
+    const normalizeWebUrl = (url, fallback = "#contact") => {
+      const value = (url || "").trim();
+      if (!value) return fallback;
+      if (value.startsWith("#")) return value;
+
+      try {
+        const hasProtocol = /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(value);
+        const parsed = new URL(hasProtocol ? value : `https://${value}`);
+        return ["http:", "https:"].includes(parsed.protocol) ? parsed.href : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const projectImage = (project, color) => {
+      const imageUrl = normalizeWebUrl(project.image, "");
+      if (imageUrl) return imageUrl;
+
+      const label = project.category || "Project";
+      const title = project.name || "Creative Work";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+          <defs>
+            <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="${color}"/>
+              <stop offset="0.55" stop-color="#fff176"/>
+              <stop offset="1" stop-color="#ff4f9a"/>
+            </linearGradient>
+            <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+              <path d="M54 0H0V54" fill="none" stroke="#10111a" stroke-opacity=".16" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <rect width="900" height="520" fill="url(#bg)"/>
+          <rect width="900" height="520" fill="url(#grid)"/>
+          <circle cx="730" cy="96" r="90" fill="#ffffff" fill-opacity=".72" stroke="#10111a" stroke-width="8"/>
+          <rect x="78" y="90" width="420" height="278" rx="24" fill="#fffdf8" stroke="#10111a" stroke-width="9"/>
+          <rect x="112" y="132" width="300" height="24" rx="12" fill="#10111a"/>
+          <rect x="112" y="184" width="330" height="32" rx="16" fill="${color}"/>
+          <rect x="112" y="240" width="250" height="24" rx="12" fill="#10111a" fill-opacity=".25"/>
+          <rect x="112" y="288" width="150" height="52" rx="12" fill="#5cff9c" stroke="#10111a" stroke-width="6"/>
+          <rect x="548" y="170" width="214" height="278" rx="34" fill="#10111a"/>
+          <rect x="568" y="196" width="174" height="224" rx="22" fill="#fffdf8"/>
+          <path d="M594 350c48-82 89 40 128-45v115H594z" fill="${color}"/>
+          <circle cx="640" cy="268" r="34" fill="#ff4f9a"/>
+          <text x="78" y="438" fill="#10111a" font-family="Arial, sans-serif" font-size="42" font-weight="900">${escapeText(label)}</text>
+          <text x="78" y="482" fill="#10111a" font-family="Arial, sans-serif" font-size="26" font-weight="800">${escapeText(title).slice(0, 34)}</text>
+        </svg>
+      `;
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    };
+
+    const getProjects = () => {
+      const saved = localStorage.getItem("jai-verma-projects");
+      return saved ? JSON.parse(saved) : starterProjects;
+    };
+
+    const saveProjects = (projects) => {
+      localStorage.setItem("jai-verma-projects", JSON.stringify(projects));
+    };
+
+    const renderProjects = () => {
+      const projects = getProjects();
+      projectGrid.innerHTML = "";
+
+      if (!projects.length) {
+        projectGrid.innerHTML = '<div class="empty">No projects yet. Add your first client project.</div>';
+        return;
+      }
+
+      projects.forEach((project, index) => {
+        const card = document.createElement("a");
+        const color = colors[index % colors.length];
+        const projectLink = normalizeWebUrl(project.link);
+        card.className = "project-card";
+        card.href = projectLink;
+        card.style.setProperty("--card-color", color);
+        card.innerHTML = `
+          <img class="project-thumb" src="${projectImage(project, color)}" alt="${escapeText(project.name)} project preview" loading="lazy">
+          <span class="tag">${escapeText(project.category)}</span>
+          <h3>${escapeText(project.name)}</h3>
+          <p>${escapeText(project.description)}</p>
+          <span class="project-action">Open Project -></span>
+        `;
+        card.querySelector(".project-thumb").addEventListener("error", (event) => {
+          event.currentTarget.src = projectImage({ ...project, image: "" }, color);
+        });
+        projectGrid.appendChild(card);
+      });
+    };
+
+    const showModal = () => {
+      modal.classList.add("active");
+      document.querySelector("#projectName").focus();
+    };
+
+    const hideModal = () => {
+      modal.classList.remove("active");
+      form.reset();
+    };
+
+    openModal.addEventListener("click", showModal);
+    closeModal.addEventListener("click", hideModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) hideModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("active")) hideModal();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const projects = getProjects();
+      projects.unshift({
+        name: document.querySelector("#projectName").value.trim(),
+        category: document.querySelector("#projectCategory").value,
+        link: document.querySelector("#projectLink").value.trim(),
+        image: document.querySelector("#projectImage").value.trim(),
+        description: document.querySelector("#projectDescription").value.trim()
+      });
+      saveProjects(projects);
+      renderProjects();
+      hideModal();
+      document.querySelector("#projects").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
